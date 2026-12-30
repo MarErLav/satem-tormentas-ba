@@ -1,0 +1,31 @@
+{
+  "actualizado_hoa": "2026-12-30 10:29",
+  "actualizado_utc": "2026-12-30 13:29",
+  "fuente": "NOAA GOES-19 ABI C13 (10.3 µm)",
+  "archivo_origen": "OR_ABI-L2-CMIPF-M6C13_G19_s20263641320214_e20263641329534_c20263641329591.nc",
+  "bounds": [
+    [
+      -41.5,
+      -64.0
+    ],
+    [
+      -33.0,
+      -55.5
+    ]
+  ],
+  "imagen_ir": "data/ultima_ir.png",
+  "cantidad_celdas": 1,
+  "celdas": [
+    {
+      "id": "C01",
+      "lat": -33.742,
+      "lon": -57.104,
+      "temp_min_c": -62.7,
+      "tope_aprox_km": 13.1,
+      "velocidad_kmh": 17,
+      "rumbo_grados": 139.6,
+      "rumbo_texto": "SE",
+      "area_km2": 46527
+    }
+  ]
+}

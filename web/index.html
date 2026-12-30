@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATEM Argentina — Monitor de Tormentas GOES-19</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body, #map {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #0f172a;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+    }
+    .panel {
+      position: absolute; top: 12px; left: 12px; z-index: 1000;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      max-width: 280px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .panel h1 { margin: 0 0 4px; font-size: 15px; color: #facc15; letter-spacing: 0.3px; }
+    .panel .sub { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; }
+    .estado {
+      font-size: 12px; padding: 6px 8px; background: #1e293b;
+      border-radius: 6px; margin-bottom: 8px; line-height: 1.4;
+    }
+    .control { font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 8px; }
+    .control input { width: 100%; }
+    .leyenda {
+      margin-top: 8px; font-size: 11px; color: #94a3b8;
+      display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+    }
+    .nota {
+      margin-top: 8px; padding-top: 6px; border-top: 1px solid #334155;
+      font-size: 10.5px; color: #94a3b8; line-height: 1.35;
+    }
+    .firma {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #334155;
+      font-size: 11px;
+      color: #cbd5e1;
+      text-align: center;
+    }
+    .firma b { color: #facc15; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 3px; }
+    .leaflet-popup-content-wrapper { background: #0f172a; color: #f8fafc; border: 1px solid #334155; }
+    .leaflet-popup-tip { background: #0f172a; }
+
+    /* Etiqueta corregida: se estira al ancho del texto y no pisa el marcador */
+    .celda-label-wrap {
+      pointer-events: none;
+    }
+    .celda-label {
+      display: inline-block;
+      width: max-content;
+      background: rgba(15, 23, 42, 0.92);
+      color: #facc15;
+      border: 1.5px solid #facc15;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      transform: translate(-50%, -145%);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="panel">
+    <h1>SATEM • Tormentas GOES-19</h1>
+    <div class="sub">Provincia de Buenos Aires (Canal 13 IR)</div>
+    <div class="estado" id="estado">Cargando datos satelitales...</div>
+    <div class="control">
+      <span>Opacidad IR</span>
+      <input type="range" id="opacidad" min="0" max="1" step="0.05" value="0.85" />
+    </div>
+    <div class="leyenda">
+      <span><i class="dot" style="background:#4696ff"></i>-30°</span>
+      <span><i class="dot" style="background:#00dcb4"></i>-42°</span>
+      <span><i class="dot" style="background:#ffdc00"></i>-52°</span>
+      <span><i class="dot" style="background:#ff4600"></i>-62°</span>
+      <span><i class="dot" style="background:#e600c8"></i>-72°</span>
+    </div>
+    <div class="nota">
+      <b>Flecha blanca/amarilla:</b> indica hacia dónde se desplaza la celda y su velocidad estimada. No es un pronóstico exacto.
+    </div>
+    <div class="firma">
+      Desarrollado por <b>Marcelo Lavorano</b>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map', { zoomControl: false }).setView([-37.2, -59.5], 6);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    // Mapa base Esri Dark Gray Canvas (sin marca de agua)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16, attribution: 'Esri'
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16
+    }).addTo(map);
+
+    let irLayer = null;
+    const celdasGroup = L.layerGroup().addTo(map);
+    const opacidadInput = document.getElementById('opacidad');
+    const estadoEl = document.getElementById('estado');
+
+    opacidadInput.addEventListener('input', () => {
+      if (irLayer) irLayer.setOpacity(parseFloat(opacidadInput.value));
+    });
+
+    function colorPorTemp(t) {
+      if (t <= -68) return '#e600c8';
+      if (t <= -58) return '#ff4600';
+      return '#facc15';
+    }
+
+    async function cargarDatos() {
+      try {
+        const res = await fetch(`data/celdas_actuales.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('No se encontró data/celdas_actuales.json');
+        const data = await res.json();
+
+        // Actualizar imagen infrarroja
+        const urlImg = `${data.imagen_ir}?t=${Date.now()}`;
+        if (irLayer) map.removeLayer(irLayer);
+        irLayer = L.imageOverlay(urlImg, data.bounds, {
+          opacity: parseFloat(opacidadInput.value)
+        }).addTo(map);
+
+        // Dibujar celdas, flechas y etiquetas limpias
+        celdasGroup.clearLayers();
+        (data.celdas || []).forEach(c => {
+          const color = colorPorTemp(c.temp_min_c);
+
+          // Línea + punta de flecha SVG con alto contraste (se dibuja debajo del punto)
+          if (c.rumbo_grados !== null && c.velocidad_kmh >= 5) {
+            const rad = c.rumbo_grados * Math.PI / 180;
+            // Largo mínimo visual de 55 km para que el rumbo se vea claro incluso si va despacio
+            const distKm = Math.max(55, c.velocidad_kmh);
+            const dLat = (distKm * Math.cos(rad)) / 111.0;
+            const dLon = (distKm * Math.sin(rad)) / (111.0 * Math.cos(c.lat * Math.PI / 180));
+            const latFin = c.lat + dLat;
+            const lonFin = c.lon + dLon;
+
+            // Halo negro para que la línea se destaque sobre nubes naranjas/rojas
+            L.polyline([[c.lat, c.lon], [latFin, lonFin]], {
+              color: '#000000',
+              weight: 6,
+              opacity: 0.75
+            }).addTo(celdasGroup);
+
+            // Línea principal amarilla brillante
+            L.polyline([[c.lat, c.lon], [latFin, lonFin]], {
+              color: '#facc15',
+              weight: 3,
+              opacity: 1
+            }).addTo(celdasGroup);
+
+            // Punta de flecha SVG con borde negro
+            const arrowSvg = `
+              <svg width="24" height="24" viewBox="0 0 24 24" style="transform: rotate(${c.rumbo_grados}deg); display:block;">
+                <polygon points="12,2 21,20 12,15 3,20" fill="#facc15" stroke="#000000" stroke-width="2" stroke-linejoin="round" />
+              </svg>`;
+            const arrow = L.divIcon({
+              className: '',
+              html: arrowSvg,
+              iconSize: [24, 24],
+              iconAnchor: [12, 12]
+            });
+            L.marker([latFin, lonFin], { icon: arrow, interactive: false }).addTo(celdasGroup);
+
+            // Etiqueta centrada arriba del punto de la tormenta, sin pisar la flecha
+            const label = L.divIcon({
+              className: 'celda-label-wrap',
+              html: `<div class="celda-label">${c.rumbo_texto} · ${c.velocidad_kmh} km/h</div>`,
+              iconSize: null,
+              iconAnchor: [0, 0]
+            });
+            L.marker([c.lat, c.lon], { icon: label, interactive: false, zIndexOffset: 500 }).addTo(celdasGroup);
+          }
+
+          // Círculo de la celda
+          const circle = L.circleMarker([c.lat, c.lon], {
+            radius: 7, color: '#000', weight: 2, fillColor: color, fillOpacity: 0.95
+          }).addTo(celdasGroup);
+
+          const mov = (c.velocidad_kmh !== null && c.rumbo_texto !== 'N/D')
+            ? `${c.rumbo_texto} a ${c.velocidad_kmh} km/h`
+            : 'Sin movimiento previo';
+
+          circle.bindPopup(`
+            <b>Celda ${c.id}</b><br>
+            Tope mín: <b>${c.temp_min_c} °C</b> (~${c.tope_aprox_km} km)<br>
+            Área: ${c.area_km2} km²<br>
+            Avance: ${mov}
+          `);
+        });
+
+        estadoEl.innerHTML = `<b>${data.actualizado_hoa} HOA</b><br>Celdas activas (&lt;-50°C): <b>${data.cantidad_celdas}</b>`;
+      } catch (err) {
+        estadoEl.innerHTML = `<span style="color:#f87171">Error cargando datos: ${err.message}</span>`;
+      }
+    }
+
+    cargarDatos();
+    setInterval(cargarDatos, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
