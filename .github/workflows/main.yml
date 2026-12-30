@@ -1,0 +1,36 @@
+name: Actualizar GOES-19 SATEM
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Bajar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instalar librerías
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar procesar_goes.py
+        run: python procesar_goes.py
+
+      - name: Guardar nuevos datos en el repositorio
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action SATEM"
+          git add web/data/ultima_ir.png web/data/celdas_actuales.json estado_anterior.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática GOES-19" && git push)
