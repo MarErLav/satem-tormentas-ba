@@ -198,7 +198,7 @@ def detectar_y_seguir_celdas(temp_c, lats, lons, timestamp_iso, estado_anterior)
             prev_dt = datetime.fromisoformat(estado_anterior["timestamp_utc"])
             curr_dt = datetime.fromisoformat(timestamp_iso)
             diff_min = (curr_dt - prev_dt).total_seconds() / 60.0
-            if 5.0 <= diff_min <= 45.0:
+            if 5.0 <= diff_min <= 90.0:
                 dt_horas = diff_min / 60.0
                 prev_celdas = estado_anterior.get("celdas", [])
         except ValueError:
