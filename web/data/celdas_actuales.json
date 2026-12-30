@@ -1,8 +1,8 @@
 {
-  "actualizado_hoa": "2026-12-30 10:59",
-  "actualizado_utc": "2026-12-30 13:59",
+  "actualizado_hoa": "2026-12-30 11:59",
+  "actualizado_utc": "2026-12-30 14:59",
   "fuente": "NOAA GOES-19 ABI C13 (10.3 µm)",
-  "archivo_origen": "OR_ABI-L2-CMIPF-M6C13_G19_s20263641350214_e20263641359533_c20263641400007.nc",
+  "archivo_origen": "OR_ABI-L2-CMIPF-M6C13_G19_s20263641450214_e20263641459534_c20263641500000.nc",
   "bounds": [
     [
       -41.5,
@@ -14,73 +14,128 @@
     ]
   ],
   "imagen_ir": "data/ultima_ir.png",
-  "cantidad_celdas": 6,
+  "cantidad_celdas": 11,
   "celdas": [
     {
-      "id": "C03",
-      "lat": -33.742,
-      "lon": -56.943,
-      "temp_min_c": -63.6,
-      "tope_aprox_km": 13.3,
-      "velocidad_kmh": null,
-      "rumbo_grados": null,
-      "rumbo_texto": "N/D",
-      "area_km2": 42706
-    },
-    {
       "id": "C02",
-      "lat": -33.14,
-      "lon": -59.369,
-      "temp_min_c": -54.2,
-      "tope_aprox_km": 11.3,
+      "lat": -33.601,
+      "lon": -56.182,
+      "temp_min_c": -58.0,
+      "tope_aprox_km": 12.1,
       "velocidad_kmh": null,
       "rumbo_grados": null,
       "rumbo_texto": "N/D",
-      "area_km2": 764
-    },
-    {
-      "id": "C06",
-      "lat": -35.746,
-      "lon": -55.741,
-      "temp_min_c": -52.3,
-      "tope_aprox_km": 11.0,
-      "velocidad_kmh": null,
-      "rumbo_grados": null,
-      "rumbo_texto": "N/D",
-      "area_km2": 169
-    },
-    {
-      "id": "C04",
-      "lat": -34.704,
-      "lon": -56.863,
-      "temp_min_c": -52.2,
-      "tope_aprox_km": 10.9,
-      "velocidad_kmh": null,
-      "rumbo_grados": null,
-      "rumbo_texto": "N/D",
-      "area_km2": 185
-    },
-    {
-      "id": "C05",
-      "lat": -35.586,
-      "lon": -55.841,
-      "temp_min_c": -52.0,
-      "tope_aprox_km": 10.9,
-      "velocidad_kmh": null,
-      "rumbo_grados": null,
-      "rumbo_texto": "N/D",
-      "area_km2": 228
+      "area_km2": 9332
     },
     {
       "id": "C01",
-      "lat": -33.0,
-      "lon": -59.971,
-      "temp_min_c": -51.3,
+      "lat": -33.241,
+      "lon": -56.963,
+      "temp_min_c": -56.4,
+      "tope_aprox_km": 11.8,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 2495
+    },
+    {
+      "id": "C05",
+      "lat": -34.283,
+      "lon": -55.761,
+      "temp_min_c": -54.6,
+      "tope_aprox_km": 11.4,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 3204
+    },
+    {
+      "id": "C10",
+      "lat": -34.624,
+      "lon": -56.983,
+      "temp_min_c": -51.8,
+      "tope_aprox_km": 10.9,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 106
+    },
+    {
+      "id": "C04",
+      "lat": -33.762,
+      "lon": -57.404,
+      "temp_min_c": -51.6,
       "tope_aprox_km": 10.8,
       "velocidad_kmh": null,
       "rumbo_grados": null,
       "rumbo_texto": "N/D",
-      "area_km2": 51
+      "area_km2": 295
+    },
+    {
+      "id": "C09",
+      "lat": -34.383,
+      "lon": -57.445,
+      "temp_min_c": -51.2,
+      "tope_aprox_km": 10.7,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 303
+    },
+    {
+      "id": "C08",
+      "lat": -34.103,
+      "lon": -57.825,
+      "temp_min_c": -51.0,
+      "tope_aprox_km": 10.7,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 67
+    },
+    {
+      "id": "C11",
+      "lat": -35.305,
+      "lon": -56.883,
+      "temp_min_c": -51.0,
+      "tope_aprox_km": 10.7,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 150
+    },
+    {
+      "id": "C03",
+      "lat": -33.301,
+      "lon": -58.226,
+      "temp_min_c": -50.9,
+      "tope_aprox_km": 10.7,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 59
+    },
+    {
+      "id": "C07",
+      "lat": -34.002,
+      "lon": -57.645,
+      "temp_min_c": -50.5,
+      "tope_aprox_km": 10.6,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 59
+    },
+    {
+      "id": "C06",
+      "lat": -33.862,
+      "lon": -57.685,
+      "temp_min_c": -50.4,
+      "tope_aprox_km": 10.6,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 59
     }
   ]
 }
