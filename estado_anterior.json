@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-30T13:59:53.300000+00:00",
+  "celdas": [
+    {
+      "id": "C03",
+      "lat": -33.742,
+      "lon": -56.943,
+      "temp_min_c": -63.6,
+      "tope_aprox_km": 13.3,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 42706
+    },
+    {
+      "id": "C02",
+      "lat": -33.14,
+      "lon": -59.369,
+      "temp_min_c": -54.2,
+      "tope_aprox_km": 11.3,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 764
+    },
+    {
+      "id": "C06",
+      "lat": -35.746,
+      "lon": -55.741,
+      "temp_min_c": -52.3,
+      "tope_aprox_km": 11.0,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 169
+    },
+    {
+      "id": "C04",
+      "lat": -34.704,
+      "lon": -56.863,
+      "temp_min_c": -52.2,
+      "tope_aprox_km": 10.9,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 185
+    },
+    {
+      "id": "C05",
+      "lat": -35.586,
+      "lon": -55.841,
+      "temp_min_c": -52.0,
+      "tope_aprox_km": 10.9,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 228
+    },
+    {
+      "id": "C01",
+      "lat": -33.0,
+      "lon": -59.971,
+      "temp_min_c": -51.3,
+      "tope_aprox_km": 10.8,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 51
+    }
+  ]
+}

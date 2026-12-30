@@ -1,8 +1,8 @@
 {
-  "actualizado_hoa": "2026-12-30 10:29",
-  "actualizado_utc": "2026-12-30 13:29",
+  "actualizado_hoa": "2026-12-30 10:59",
+  "actualizado_utc": "2026-12-30 13:59",
   "fuente": "NOAA GOES-19 ABI C13 (10.3 µm)",
-  "archivo_origen": "OR_ABI-L2-CMIPF-M6C13_G19_s20263641320214_e20263641329534_c20263641329591.nc",
+  "archivo_origen": "OR_ABI-L2-CMIPF-M6C13_G19_s20263641350214_e20263641359533_c20263641400007.nc",
   "bounds": [
     [
       -41.5,
@@ -14,18 +14,73 @@
     ]
   ],
   "imagen_ir": "data/ultima_ir.png",
-  "cantidad_celdas": 1,
+  "cantidad_celdas": 6,
   "celdas": [
     {
-      "id": "C01",
+      "id": "C03",
       "lat": -33.742,
-      "lon": -57.104,
-      "temp_min_c": -62.7,
-      "tope_aprox_km": 13.1,
-      "velocidad_kmh": 17,
-      "rumbo_grados": 139.6,
-      "rumbo_texto": "SE",
-      "area_km2": 46527
+      "lon": -56.943,
+      "temp_min_c": -63.6,
+      "tope_aprox_km": 13.3,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 42706
+    },
+    {
+      "id": "C02",
+      "lat": -33.14,
+      "lon": -59.369,
+      "temp_min_c": -54.2,
+      "tope_aprox_km": 11.3,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 764
+    },
+    {
+      "id": "C06",
+      "lat": -35.746,
+      "lon": -55.741,
+      "temp_min_c": -52.3,
+      "tope_aprox_km": 11.0,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 169
+    },
+    {
+      "id": "C04",
+      "lat": -34.704,
+      "lon": -56.863,
+      "temp_min_c": -52.2,
+      "tope_aprox_km": 10.9,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 185
+    },
+    {
+      "id": "C05",
+      "lat": -35.586,
+      "lon": -55.841,
+      "temp_min_c": -52.0,
+      "tope_aprox_km": 10.9,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 228
+    },
+    {
+      "id": "C01",
+      "lat": -33.0,
+      "lon": -59.971,
+      "temp_min_c": -51.3,
+      "tope_aprox_km": 10.8,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D",
+      "area_km2": 51
     }
   ]
 }
