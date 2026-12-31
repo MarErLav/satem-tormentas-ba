@@ -1,4 +1,15 @@
 {
-  "timestamp_utc": "2026-12-31T03:30:21+00:00",
-  "celdas": []
+  "timestamp_utc": "2026-12-31T03:50:21+00:00",
+  "celdas": [
+    {
+      "id": 1,
+      "lat": -38.981,
+      "lon": -63.619,
+      "temp_min_c": -51.8,
+      "pixeles": 33,
+      "velocidad_kmh": null,
+      "rumbo_grados": null,
+      "rumbo_texto": "N/D"
+    }
+  ]
 }
