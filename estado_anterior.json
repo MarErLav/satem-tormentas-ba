@@ -1,25 +1,4 @@
 {
-  "timestamp_utc": "2026-12-31T04:00:21+00:00",
-  "celdas": [
-    {
-      "id": 1,
-      "lat": -38.872,
-      "lon": -63.344,
-      "temp_min_c": -51.8,
-      "pixeles": 22,
-      "velocidad_kmh": null,
-      "rumbo_grados": null,
-      "rumbo_texto": "N/D"
-    },
-    {
-      "id": 2,
-      "lat": -38.856,
-      "lon": -63.545,
-      "temp_min_c": -51.2,
-      "pixeles": 16,
-      "velocidad_kmh": 92,
-      "rumbo_grados": 25,
-      "rumbo_texto": "NE"
-    }
-  ]
+  "timestamp_utc": "2026-12-31T04:20:21+00:00",
+  "celdas": []
 }
