@@ -1,5 +1,5 @@
 {
-  "actualizado_hoa": "2027-01-02 01:00 HOA",
+  "actualizado_hoa": "2027-01-02 01:20 HOA",
   "bounds": [
     [
       -41.84901338713518,
@@ -10,16 +10,5 @@
       -53.330964474256916
     ]
   ],
-  "celdas": [
-    {
-      "id": 1,
-      "lat": -38.54,
-      "lon": -64.32,
-      "temp_min_c": -53.1,
-      "pixeles": 14,
-      "velocidad_kmh": null,
-      "rumbo_grados": null,
-      "rumbo_texto": "N/D"
-    }
-  ]
+  "celdas": []
 }
